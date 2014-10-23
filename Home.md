@@ -6,4 +6,8 @@ There are two usecases for graphs in libstorage. The first are the devices thems
 
 ### Device Graph
 
+![test1.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/test1.png)
+
 ### Action Graph
+
+![compare2-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare2-action.png)
