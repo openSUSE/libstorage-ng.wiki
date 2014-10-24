@@ -24,7 +24,7 @@ transformation](https://github.com/openSUSE/libstorage/blob/master/storage/Graph
 The graph approach has several advantages compared to the current list of list
 design:
 
-* No pseude containers for e.g. MD RAID, tmpfs or NFS are needed.
+* No pseudo containers for e.g. MD RAID, tmpfs or NFS are needed.
 
 * Possibility to have special objects for IMSM and DDF RAID containers.
 
@@ -43,10 +43,10 @@ what steps are needed and in which order they must be done. Unfortunately the
 code here has evolved and some if statements span several lines of
 code. Unfortunately bugs are also frequent here.
 
-The new approch looks different:
+The new approach looks different:
 
 * Two device graphs (the first is the current system, the second the desired
-  system) are compared and the required steps are stored as vertecies of a
+  system) are compared and the required steps are stored as vertices of a
   graph. E.g. a step is to create a partition.
 
 * Dependencies are added as edges in the graph. E.g. when creating two
@@ -60,7 +60,7 @@ volume and two physical volumes.
 
 ![compare2-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare2-action.png)
 
-I see several advantages of the new approch:
+I see several advantages of the new approach:
 
 * Better testability: The code to generate the actions and their dependencies
   can be checked in a testsuite (one testcase already exists). Only testing
@@ -79,7 +79,7 @@ Here is a more complex action graph with dependencies for partition creation.
 
 Here is a even more complex action graph with dependencies for partition
 creation and mount ordering. One filesystems is mounted twice resulting in
-cross device dependencies. AFAIS the old approch cannot handle such complex
+cross device dependencies. AFAIS the old approach cannot handle such complex
 situations and it would be very difficult to implement them.
 
 ![compare6-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare6-action.png)
