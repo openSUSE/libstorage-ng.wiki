@@ -78,7 +78,7 @@ Here is a more complex action graph with dependencies for partition creation.
 ![compare4-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare4-action.png)
 
 Here is a even more complex action graph with dependencies for partition
-creation and mount ordering. One filesystems is mounted twice resulting in
+creation and mount ordering. One filesystem is mounted twice resulting in
 cross device dependencies. AFAIS the old approach cannot handle such complex
 situations and it would be very difficult to implement them.
 
