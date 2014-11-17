@@ -60,6 +60,8 @@ volume and two physical volumes.
 
 ![compare2-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare2-action.png)
 
+Legend: The color indicates whether an action creates (green), modifies (blue) or deletes (red) and object. The leading number is the unique storage id. The characters in squared brackets show whether it is the first [f] or last [l] step for the object.
+
 I see several advantages of the new approach:
 
 * Better testability: The code to generate the actions and their dependencies
