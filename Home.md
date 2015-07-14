@@ -6,9 +6,9 @@ should be familiar with the basics of graph theory and BGL when looking at
 [libstorage-bgl-eval](https://github.com/aschnell/libstorage-bgl-eval). The
 code is of prototype quality.
 
-There are two usecases for graphs in libstorage. The first are the devices
+There are two use-cases for graphs in libstorage. The first are the devices
 themself, the second and even more interesting are the actions performed when
-committing the queued changing to the system.
+committing the queued changes to the system.
 
 ### Device Graph
 
@@ -32,8 +32,8 @@ design:
   all devices using a device is just a plain BFS.
 
 Together with a redesign of the current objects several features would be
-simple, e.g. using disks for filesystems, renaming LVM volume groups and
-logical volumes, switching to and from partitioned MD RAID.
+simple, e.g. using unpartitioned disks for filesystems, renaming LVM volume groups and
+logical volumes, switching between partitioned and unpartitioned MD RAID.
 
 
 ### Action Graph
@@ -45,7 +45,7 @@ code. Unfortunately bugs are also frequent here.
 
 The new approach looks different:
 
-* Two device graphs (the first is the current system, the second the desired
+* Two device graphs (the first is the current system, the second the staging
   system) are compared and the required steps are stored as vertices of a
   graph. E.g. a step is to create a partition.
 
@@ -65,7 +65,7 @@ Legend: The color indicates whether an action creates (green), modifies (blue) o
 I see several advantages of the new approach:
 
 * Better testability: The code to generate the actions and their dependencies
-  can be checked in a testsuite (one testcase already exists). Only testing
+  can be checked in a testsuite (some testcases already exists). Only testing
   the actions themself needs to be done on an actual system.
 
 * Checking the dependencies instead of the ordering is more robust. The
@@ -86,8 +86,8 @@ situations and it would be very difficult to implement them.
 
 ![compare6-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare6-action.png)
 
-The nop is added as a synchronization point incase an action depends on all
-mount point of /dev/sda1 being done. Whether that is really needed I cannot
+The nop is added as a synchronization point in case an action depends on all
+mount points of /dev/sda1 being done. Whether that is really needed I cannot
 say yet.
 
 When you compile libstorage-bgl-eval you can find more action graphs in the
