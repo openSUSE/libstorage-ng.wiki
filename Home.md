@@ -92,3 +92,16 @@ say yet.
 
 When you compile libstorage-bgl-eval you can find more action graphs in the
 examples directory.
+
+
+### Status
+
+The prototype only supports some actions for disks, partitions and filesystems
+so far. A compatibility layer to provide the legacy interface just handles
+some functions needed by YaST.
+
+However this is already enough to make the most simple installation (starting
+with an empty disk and no LVM) work in YaST. Below you can see the
+installation summary (which is currently more detailed than in the past).
+
+![yast-overview.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/yast-overview.png)
