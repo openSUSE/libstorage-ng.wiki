@@ -94,6 +94,31 @@ When you compile libstorage-bgl-eval you can find more action graphs in the
 examples directory.
 
 
+### Testsuites
+
+The library has several testsuites.
+
+- Device graph: Checks basic manipulation of device graphs, e.g. adding or
+  removing objects and copying graphs.
+
+- Dependencies: Checks the action graph after comparing system and staging
+  device graphs.
+
+- SystemInfo: Checks parsers for external commands.
+
+- Probe: Mocks external commands (SystemInfo) and checks that the probed
+  device graph is correct.
+
+- Utils: Checks utulity functions, e.g. parsing sizes and udev encoding names.
+
+- Python, Ruby, Perl Bindings: Since these are SWIG generated the scope is to
+  test every concept, e.g. execptions, runtime polymorphism and data types
+  (input, output and ranges).
+
+- Integration tests: Small Python scripts that test one or a few commit actions.
+  Not run automatically yet.
+
+
 ### Status
 
 The prototype only supports some actions for disks, partitions and filesystems
