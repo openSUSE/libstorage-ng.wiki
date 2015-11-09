@@ -3,7 +3,7 @@
 During hackweek interstellar I evaluated using the [boost graph library
 (BGL)](http://www.boost.org/doc/libs/1_56_0/libs/graph/doc/index.html). You
 should be familiar with the basics of graph theory and BGL when looking at
-[libstorage-bgl-eval](https://github.com/aschnell/libstorage-bgl-eval). The
+[libstorage-bgl-eval](https://github.com/openSUSE/libstorage-bgl-eval). The
 code is of prototype quality.
 
 There are two use-cases for graphs in libstorage. The first are the devices
@@ -15,7 +15,7 @@ committing the queued changes to the system.
 Storing the devices in libstorage as a graph looks like a natural
 approach.
 
-![test1.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/test1.png)
+![test1.png](https://github.com/openSUSE/libstorage-bgl-eval/wiki/images/test1.png)
 
 You might have seen the diagram above in YaST. But here it is a direct dump of
 internal data structure instead of a [cumbersome
@@ -58,7 +58,7 @@ The new approach looks different:
 Here is a simply action graph for deleting a volume group with one logical
 volume and two physical volumes.
 
-![compare2-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare2-action.png)
+![compare2-action.png](https://github.com/openSUSE/libstorage-bgl-eval/wiki/images/compare2-action.png)
 
 Legend: The color indicates whether an action creates (green), modifies (blue) or deletes (red) and object. The leading number is the unique storage id. The characters in squared brackets show whether it is the first [f] or last [l] step for the object.
 
@@ -77,14 +77,14 @@ I see several advantages of the new approach:
 
 Here is a more complex action graph with dependencies for partition creation.
 
-![compare4-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare4-action.png)
+![compare4-action.png](https://github.com/openSUSE/libstorage-bgl-eval/wiki/images/compare4-action.png)
 
 Here is a even more complex action graph with dependencies for partition
 creation and mount ordering. One filesystem is mounted twice resulting in
 cross device dependencies. AFAIS the old approach cannot handle such complex
 situations and it would be very difficult to implement them.
 
-![compare6-action.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/compare6-action.png)
+![compare6-action.png](https://github.com/openSUSE/libstorage-bgl-eval/wiki/images/compare6-action.png)
 
 The nop is added as a synchronization point in case an action depends on all
 mount points of /dev/sda1 being done. Whether that is really needed I cannot
@@ -129,4 +129,4 @@ However this is already enough to make the most simple installation (starting
 with an empty disk and no LVM) work in YaST. Below you can see the
 installation summary (which is currently more detailed than in the past).
 
-![yast-overview.png](https://github.com/aschnell/libstorage-bgl-eval/wiki/images/yast-overview.png)
+![yast-overview.png](https://github.com/openSUSE/libstorage-bgl-eval/wiki/images/yast-overview.png)
